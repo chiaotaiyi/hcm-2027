@@ -68,6 +68,10 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 
 /* 記帳與雙人分帳區樣式 */
 .expense-area{margin-top:42px;border-top:1px solid var(--line);padding-top:30px}
+.currency-switch{display:flex;align-items:center;gap:4px;padding:4px;background:#eeece3;border:1px solid var(--line);border-radius:22px}
+.currency-switch button{border:0;background:transparent;color:#777568;border-radius:18px;padding:6px 11px;font-size:11px;cursor:pointer}
+.currency-switch button.active{background:var(--olive);color:#fff;box-shadow:0 2px 6px #78816a33}
+.currency-note{font-size:10px;color:var(--muted);text-align:right;margin-top:5px}
 .expense-summary{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px;margin:14px 0}
 .expense-total,.expense-stat,.expense-card,.expense-form-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
 .expense-total{background:#e9ebdf}.expense-total small,.expense-stat small{display:block;color:#777568;font-size:11px}
@@ -93,6 +97,12 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 .records-card,.settle-card{margin-top:12px}
 .records-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .records-head h3{margin:0}
+.record-tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cancel-edit{grid-column:span 2}
+.storage-note{background:#f6f3ea;border-radius:9px;padding:9px 11px}
+.expense-record .record-actions{display:flex;gap:5px;align-items:center}
+.edit-expense{border:1px solid var(--line);background:transparent;color:#59634e;border-radius:14px;padding:3px 9px;cursor:pointer;font-size:11px}
+.edit-expense:hover{background:var(--olive-light)}
 .subtle-btn{background:transparent;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:11px;color:#777568;cursor:pointer;transition:background .15s}
 .subtle-btn:hover{background:var(--olive-light)}
 .expense-record{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:11px 0;font-size:12px}
@@ -146,6 +156,10 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
  .category-row{grid-template-columns:72px 1fr 102px}
  .daily-row{grid-template-columns:56px 1fr 86px}
  .person-cards{grid-template-columns:1fr}
+ .records-head{align-items:flex-start;flex-direction:column}
+ .record-tools{justify-content:flex-start}
+ .expense-record{grid-template-columns:minmax(0,1fr) auto}
+ .expense-record .record-actions{grid-column:1 / -1;justify-content:flex-end}
 }
 </style>
 </head>
@@ -161,7 +175,7 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 
 <main class="wrap">
  <section class="info-grid">
-  <div class="info"><small>FLIGHT OUTBOUND</small><strong>華航 CI0781｜07:30–10:00</strong></div>
+  <div class="info"><small>FLIGHT OUTBOUND</small><strong>華航 CI0781｜07:30–11:00</strong></div>
   <div class="info"><small>FLIGHT RETURN</small><strong>華航 CI0784｜17:15–21:40</strong></div>
   <div class="info"><small>HOTEL · 4 NIGHTS</small><strong>The Urban Resort by CIRCADIAN</strong></div>
  </section>
@@ -181,14 +195,14 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 
   <div class="section-label">上午 · ARRIVAL</div>
   <div class="timeline">
-   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">07:30 – 10:00</div><h3>搭乘華航 CI0781 抵達胡志明市</h3><p class="note">機上早餐｜抵達後搭機場接送至飯店寄放行李</p><div class="tags"><span class="tag">航班</span><span class="tag">機場接送</span></div></div></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">07:30 – 11:00</div><h3>搭乘華航 CI0781 抵達胡志明市</h3><p class="note">機上早餐｜抵達後搭機場接送至飯店寄放行李</p><div class="tags"><span class="tag">航班</span><span class="tag">機場接送</span></div></div></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午</div><h3>Hung Long Money Exchange</h3><p class="note">搭計程車約 14 分鐘換匯</p><div class="tags"><span class="tag">換匯</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hung+Long+Money+Exchange+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
   </div>
 
   <div class="section-label">午餐 · LUNCH</div>
   <div class="timeline">
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">中午</div><h3>Cuc Gach Restaurant</h3><p class="note">搭車約 18 分鐘｜必比登推薦越南菜</p><div class="tags"><span class="tag">越南料理</span><span class="tag">必比登推薦</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cuc+Gach+Restaurant+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
-   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">15:00</div><h3>Nailtopia Magic Nail Salon</h3><p class="note">徒步約 3 分鐘｜美甲（73 Đặng Dung, Tân Định）</p><div class="tags"><span class="tag">美甲</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=73+%C4%90%E1%BA%B7ng+Dung%2C+T%C3%A2n+%C4%90%E1%BB%8Bnh%2C+H%E1%BB%93+Ch%C3%AD+Minh+70000%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">15:00–17:00</div><h3>Nailtopia Magic Nail Salon</h3><p class="note">美甲／手足保養約 2 小時｜73 Đặng Dung, Tân Định</p><div class="tags"><span class="tag">美甲</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=73+%C4%90%E1%BA%B7ng+Dung%2C+T%C3%A2n+%C4%90%E1%BB%8Bnh%2C+H%E1%BB%93+Ch%C3%AD+Minh+70000%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
   </div>
 
   <div class="section-label">下午 · CITY WALK</div>
@@ -199,7 +213,6 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 
   <div class="section-label">晚餐・晚上 · EVENING</div>
   <div class="timeline">
-   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚餐</div><h3>Bánh Mì Huynh Hoa</h3><p class="note">越南三明治</p><div class="tags"><span class="tag">小吃</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Banh+Mi+Huynh+Hoa+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚上</div><h3>逛街採買｜Dòng Dòng Sài Gòn 等</h3><p class="note">Dòng Dòng Sài Gòn（環保帆布包｜92/8 Phạm Ngọc Thạch）・OHQUAO（文創禮品）・ROOST（鞋）・Clothes Bar・NAGASHOES 那一排</p><div class="tags"><span class="tag">包包</span><span class="tag">文創選物</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=92%2F8+Ph%E1%BA%A1m+Ng%E1%BB%8Dc+Th%E1%BA%A1ch%2C+Xu%C3%A2n+H%C3%B2a%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Dòng Dòng Sài Gòn</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=OHQUAO+Concept+Store+Ho+Chi+Minh+City">⌖ OHQUAO 商圈</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">按摩</div><h3>Moc Kim Spa</h3><p class="note">替第一天的步行行程放鬆一下（12 L Nguyễn Thị Minh Khai）</p><div class="tags"><span class="tag">按摩</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=12+L+Nguy%E1%BB%85n+Th%E1%BB%8B+Minh+Khai%2C+S%C3%A0i+G%C3%B2n%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
   </div>
@@ -212,7 +225,7 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 
   <div class="section-label">上午 · GET READY & SHOPPING</div>
   <div class="timeline">
-   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">09:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝｜搭車約 13 分鐘去吃早餐</p><div class="tags"><span class="tag">妝髮</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">08:00–10:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝 08:00–10:00｜結束後前往早餐</p><div class="tags"><span class="tag">妝髮</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">早餐</div><h3>錦麗河粉</h3><p class="note">Pho 早餐</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pho+Le+Ho+Chi+Minh+City">⌖ Google Maps 搜尋</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午</div><h3>大劇院・購物散策</h3><p class="note">Clothing Apartment、KKV、Uniqlo、MUJI、OH!SOME、the new playground</p><div class="tags"><span class="tag">購物</span><span class="tag">拍照</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Saigon+Opera+House+Ho+Chi+Minh+City">⌖ 大劇院地圖</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+New+Playground+Ho+Chi+Minh+City">⌖ The New Playground</a></div></article>
   </div>
@@ -238,13 +251,13 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 
   <div class="section-label">上午 · BREAKFAST</div>
   <div class="timeline">
-   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">09:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝｜搭車約 16 分鐘去吃澳式早餐</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">08:00–10:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝 08:00–10:00｜結束後搭車前往澳式早餐</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">早餐</div><h3>The Melbourne Cafe</h3><p class="note">137 Nguyễn Đình Chiểu｜澳式早餐</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Melbourne+Cafe+137+Nguyen+Dinh+Chieu+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
   </div>
 
   <div class="section-label">上午・午餐 · THAO DIEN MORNING WALK</div>
   <div class="timeline">
-   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午逛街</div><h3>第二郡 Thảo Điền 上午選物路線</h3><p class="note">搭車約 30 分鐘抵達｜沿途逛 Vesta Lifestyle & Gifts、0123 Complex、Copenhagen Delights HCM，以及 MÂY CONCEPT、MAROU CHOCOLAT、02 COMMONS</p><div class="tags"><span class="tag">選物</span><span class="tag">甜點咖啡</span><span class="tag">第二郡</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=34+Ng%C3%B4+Quang+Huy%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+700000%E8%B6%8A%E5%8D%97">⌖ Vesta Lifestyle & Gifts</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=06+%C4%90%E1%BA%B7ng+H%E1%BB%AFu+Ph%E1%BB%95%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+70000%E8%B6%8A%E5%8D%97">⌖ 0123 Complex</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=23+Th%E1%BA%A3o+%C4%90i%E1%BB%81n%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Copenhagen Delights HCM</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午逛街</div><h3>第二郡 Thảo Điền 上午選物路線</h3><p class="note">搭車約 30 分鐘抵達｜沿途逛 KOKONIC、Vesta Lifestyle & Gifts、0123 Complex、Copenhagen Delights HCM，以及 MÂY CONCEPT、MAROU CHOCOLAT、02 COMMONS</p><div class="tags"><span class="tag">選物</span><span class="tag">甜點咖啡</span><span class="tag">第二郡</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=34+Ng%C3%B4+Quang+Huy%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+700000%E8%B6%8A%E5%8D%97">⌖ Vesta Lifestyle & Gifts</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=06+%C4%90%E1%BA%B7ng+H%E1%BB%AFu+Ph%E1%BB%95%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+70000%E8%B6%8A%E5%8D%97">⌖ 0123 Complex</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=23+Th%E1%BA%A3o+%C4%90i%E1%BB%81n%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Copenhagen Delights HCM</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">午餐／沿路</div><h3>Thảo Điền 小店巡禮</h3><p class="note">依現場狀況安排用餐與逛店，不必趕行程。</p></div></div></article>
   </div>
 
@@ -269,7 +282,7 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 
   <div class="section-label">上午 · COFFEE & SHOPPING</div>
   <div class="timeline">
-   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">09:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝｜搭車約 4 分鐘去喝蛋咖啡</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">08:00–10:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝 08:00–10:00｜結束後前往蛋咖啡</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">早餐</div><h3>Little Egg Coffee（Little HaNoi Egg Coffee）</h3><p class="note">蛋咖啡（167 Ký Con, Bến Thành）</p><div class="tags"><span class="tag">蛋咖啡</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=167+K%C3%BD+Con%2C+B%E1%BA%BFn+Th%C3%A0nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+700000%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午</div><h3>散步逛街</h3><p class="note">waa. studio・TRIO JI・Star Kitchen Souvenir Gift Shop</p><div class="tags"><span class="tag">選物</span><span class="tag">伴手禮</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=waa+studio+Ho+Chi+Minh+City">⌖ waa. studio</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Star+Kitchen+Souvenir+Gift+Shop+Ho+Chi+Minh+City">⌖ Star Kitchen</a></div></article>
   </div>
@@ -277,6 +290,7 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
   <div class="section-label">午餐・下午 · REST & OPTIONAL SHOPPING</div>
   <div class="timeline">
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">午餐</div><h3>彈性用餐</h3><p class="note">依上午逛街狀況安排</p></div></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">午餐／下午茶</div><h3>Bánh Mì Huynh Hoa</h3><p class="note">越南三明治｜可依逛街動線安排外帶</p><div class="tags"><span class="tag">小吃</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Banh+Mi+Huynh+Hoa+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">下午</div><h3>MIUMIU SPA 5</h3><p class="note">第五天行程前先去按摩，讓自己休息一下。</p><div class="tags"><span class="tag">按摩</span><span class="tag">放鬆</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MIUMIU+SPA+5+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
    <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">不累再去（備案）</div><h3>Vesta Lifestyle & Gifts</h3><p class="note">Day 3 已安排第二郡行程，此處保留彈性備案（34 Ngô Quang Huy, An Khánh）。</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=34+Ng%C3%B4+Quang+Huy%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+700000%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
   </div>
@@ -311,7 +325,13 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
  <section class="expense-area" id="expenses">
   <div class="day-heading">
    <div><h2>旅途記帳｜角 ＆ 魚丸分帳本</h2><p>選擇付款人與分攤對象，自動計算雙方應付與轉帳差額</p></div>
-   <div class="progress">CURRENCY · VND</div>
+   <div>
+    <div class="currency-switch" role="group" aria-label="切換記帳幣別">
+     <button type="button" class="active" data-currency="VND" aria-pressed="true">越南盾 VND</button>
+     <button type="button" data-currency="TWD" aria-pressed="false">新台幣 TWD</button>
+    </div>
+    <div class="currency-note" id="currencyRateNote">顯示匯率：1 TWD ≈ 780 VND</div>
+   </div>
   </div>
 
   <div class="expense-summary">
@@ -336,6 +356,7 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
    <div class="expense-form-card">
     <h3>＋ 新增一筆花費</h3>
     <form id="expenseForm">
+     <input type="hidden" id="editingExpenseId">
      <label>哪一天？
       <select id="expenseDay">
        <option value="1">DAY 1｜1/8</option>
@@ -359,7 +380,7 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
      <label class="full-span">項目名稱
       <input id="expenseName" placeholder="例如：Cuc Gach 午餐、Grab、按摩" required maxlength="60">
      </label>
-     <label class="full-span">金額（越南盾 VND）
+     <label class="full-span">金額（<span id="amountCurrencyLabel">越南盾 VND</span>）
       <input id="expenseAmount" type="number" min="1" step="1" placeholder="例如：350000" required>
      </label>
      <label>付款人（誰先付錢）
@@ -375,7 +396,8 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
        <option value="yuwan">僅「魚丸」個人支出</option>
       </select>
      </label>
-     <button class="expense-submit" type="submit">新增花費紀錄</button>
+     <button class="expense-submit" id="expenseSubmit" type="submit">新增花費紀錄</button>
+     <button class="subtle-btn cancel-edit" id="cancelExpenseEdit" type="button" hidden>取消編輯</button>
     </form>
     <p class="expense-hint">提示：若由「角」先刷卡付了「魚丸」的個人購物，付款人選「角」、分攤對象選「僅魚丸個人支出」，系統會自動算入代墊轉帳差額。</p>
    </div>
@@ -404,8 +426,14 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
   <div class="expense-card records-card">
    <div class="records-head">
     <h3>所有花費紀錄</h3>
-    <button id="clearExpenses" type="button" class="subtle-btn">清空全部紀錄</button>
+    <div class="record-tools">
+     <button id="exportExpenses" type="button" class="subtle-btn">匯出備份</button>
+     <button id="importExpensesBtn" type="button" class="subtle-btn">匯入備份</button>
+     <input id="importExpensesFile" type="file" accept="application/json,.json" hidden>
+     <button id="clearExpenses" type="button" class="subtle-btn">清空全部紀錄</button>
+    </div>
    </div>
+   <p class="expense-hint storage-note">資料目前儲存在這台裝置的瀏覽器中；若要換手機或清除瀏覽資料，請先匯出備份，再於另一台裝置匯入。此版本不會自動跨裝置同步。</p>
    <div id="expenseRecords"><p class="empty">還沒有記帳資料，新增第一筆吧！</p></div>
   </div>
  </section>
@@ -426,7 +454,7 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
 </div>
 
 <script>
-// 1. 分頁切換與行程勾選進度功能（完整保留）
+// 分頁切換
 const tabs=[...document.querySelectorAll('.day-tab')], panels=[...document.querySelectorAll('.day-panel')];
 tabs.forEach(t=>t.addEventListener('click',()=>{
  tabs.forEach(x=>x.classList.toggle('active',x===t));
@@ -434,272 +462,186 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
  window.scrollTo({top:document.querySelector('.day-tabs').offsetTop-8,behavior:'smooth'});
 }));
 
+// 以景點名稱建立勾選儲存鍵，避免單純調整卡片順序就套錯勾選狀態
+const checklistKey=(day,stop)=>{
+ const title=stop.querySelector('h3')?.textContent?.trim()||'stop';
+ const slug=title.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,'-').slice(0,48);
+ return `hcm27-day${day}-${slug}`;
+};
 function update(panel){
  const checks=[...panel.querySelectorAll('.check')], done=checks.filter(c=>c.checked).length;
  panel.querySelector('.count').textContent=`${done}/${checks.length}`;
  panel.querySelector('.progress-fill').style.width=(checks.length?done/checks.length*100:0)+'%';
  checks.forEach(c=>c.closest('.stop').classList.toggle('done',c.checked));
 }
-
 panels.forEach((p,i)=>{
- p.querySelectorAll('.check').forEach((c,j)=>{
-  const key=`hcm27-day${i}-stop${j}`;
-  c.checked=localStorage.getItem(key)==='1';
+ p.querySelectorAll('.stop').forEach((stop,j)=>{
+  const c=stop.querySelector('.check'); if(!c)return;
+  const key=checklistKey(i,stop),oldKey=`hcm27-day${i}-stop${j}`;
+  const saved=localStorage.getItem(key);
+  c.checked=saved!==null?saved==='1':localStorage.getItem(oldKey)==='1';
+  if(saved===null&&c.checked)localStorage.setItem(key,'1');
   c.addEventListener('change',()=>{localStorage.setItem(key,c.checked?'1':'0');update(p)});
  });
  p.querySelector('.reset').addEventListener('click',()=>{
-  p.querySelectorAll('.check').forEach((c,j)=>{c.checked=false;localStorage.removeItem(`hcm27-day${i}-stop${j}`)});
+  p.querySelectorAll('.stop').forEach((stop,j)=>{
+   const c=stop.querySelector('.check'); if(!c)return;
+   c.checked=false;localStorage.removeItem(checklistKey(i,stop));localStorage.removeItem(`hcm27-day${i}-stop${j}`);
+  });
   update(p);
  });
  update(p);
 });
 
-// 2. 角 & 魚丸 雙人分帳記帳系統
+// 角 & 魚丸雙人記帳
 const expenseKey='hcm27-expenses-v2';
 const legacyKey='hcm27-expenses-v1';
-
-// 載入資料並向下相容舊版紀錄
 function loadExpenses(){
  try{
   const raw=localStorage.getItem(expenseKey);
-  if(raw) return JSON.parse(raw);
+  if(raw){const parsed=JSON.parse(raw);return Array.isArray(parsed)?parsed:[];}
   const oldRaw=localStorage.getItem(legacyKey);
   if(oldRaw){
    const oldList=JSON.parse(oldRaw);
-   return oldList.map(item=>({
+   return Array.isArray(oldList)?oldList.map(item=>({
     id:item.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),
-    day:Number(item.day)||1,
-    category:item.category||'其他',
-    name:item.name||'未命名項目',
-    amount:Number(item.amount)||0,
-    payer:item.payer==='魚丸'?'魚丸':'角',
-    split:'both'
-   }));
+    day:Number(item.day)||1,category:item.category||'其他',name:item.name||'未命名項目',
+    amount:Number(item.amount)||0,payer:item.payer==='魚丸'?'魚丸':'角',split:'both'
+   })):[];
   }
- }catch(e){console.error('讀取記帳資料失敗',e);}
+ }catch(e){console.error('讀取記帳資料失敗',e);alert('讀取記帳資料時發生問題，請先不要清除瀏覽器資料。');}
  return [];
 }
-
 let expenses=loadExpenses();
-const money=n=>'₫'+Math.round(n).toLocaleString('en-US');
-// 約略台幣參考換算（1 TWD ≈ 780 VND，僅供參考小字）
-const toTwdHint=vnd=>`約 NT$ ${Math.round(vnd/780).toLocaleString('en-US')}`;
-const saveExpenses=()=>{
- try{localStorage.setItem(expenseKey,JSON.stringify(expenses));}catch(e){}
-};
-
-function getSplitLabel(payer,split){
- if(split==='both') return {text:'兩人平分（角 & 魚丸）',isPersonal:false};
- if(split==='jiao'){
-  return payer==='角'
-   ? {text:'僅「角」個人支出',isPersonal:true}
-   : {text:'僅「角」個人支出（魚丸代墊）',isPersonal:true};
- }
- return payer==='魚丸'
-  ? {text:'僅「魚丸」個人支出',isPersonal:true}
-  : {text:'僅「魚丸」個人支出（角代墊）',isPersonal:true};
+const EXCHANGE_RATE=780; // 估算匯率：1 TWD 約 780 VND
+let currencyMode=localStorage.getItem('hcm27-currency-mode')==='TWD'?'TWD':'VND';
+const money=n=>currencyMode==='TWD'?'NT$ '+Math.round(Number(n||0)/EXCHANGE_RATE).toLocaleString('en-US'):'₫'+Math.round(Number(n||0)).toLocaleString('en-US');
+const currencyHint=vnd=>currencyMode==='TWD'?`約 ₫${Math.round(vnd).toLocaleString('en-US')}`:`約 NT$ ${Math.round(vnd/EXCHANGE_RATE).toLocaleString('en-US')}`;
+function updateCurrencyUI(){
+ document.querySelectorAll('[data-currency]').forEach(btn=>{
+  const active=btn.dataset.currency===currencyMode;
+  btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));
+ });
+ document.getElementById('amountCurrencyLabel').textContent=currencyMode==='TWD'?'新台幣 TWD':'越南盾 VND';
+ document.getElementById('expenseAmount').placeholder=currencyMode==='TWD'?'例如：450':'例如：350000';
+ document.getElementById('expenseAmount').step=currencyMode==='TWD'?'0.01':'1';
+ document.getElementById('currencyRateNote').textContent=`顯示匯率：1 TWD ≈ ${EXCHANGE_RATE.toLocaleString('en-US')} VND（估算）`;
 }
-
+document.querySelectorAll('[data-currency]').forEach(btn=>btn.addEventListener('click',()=>{
+ const next=btn.dataset.currency;if(next===currencyMode)return;
+ const amountInput=document.getElementById('expenseAmount');
+ const currentValue=Number(amountInput.value);
+ const hadValue=amountInput.value.trim()!==''&&Number.isFinite(currentValue);
+ const oldMode=currencyMode;
+ const editingExpense=expenses.find(e=>String(e.id)===document.getElementById('editingExpenseId').value);
+ currencyMode=next;localStorage.setItem('hcm27-currency-mode',currencyMode);
+ updateCurrencyUI();
+ if(editingExpense){
+  amountInput.value=currencyMode==='TWD'?(editingExpense.amount/EXCHANGE_RATE).toFixed(2):editingExpense.amount;
+ }else if(hadValue){
+  const valueInVnd=oldMode==='TWD'?currentValue*EXCHANGE_RATE:currentValue;
+  amountInput.value=currencyMode==='TWD'?(valueInVnd/EXCHANGE_RATE).toFixed(2):Math.round(valueInVnd);
+ }
+ renderExpenses();
+}));
+updateCurrencyUI();
+const saveExpenses=()=>{
+ try{localStorage.setItem(expenseKey,JSON.stringify(expenses));return true;}
+ catch(e){alert('儲存失敗：瀏覽器儲存空間可能已滿。請先匯出備份。');return false;}
+};
+function getSplitLabel(payer,split){
+ if(split==='both')return {text:'兩人平分（角 & 魚丸）',isPersonal:false};
+ if(split==='jiao')return {text:payer==='角'?'僅「角」個人支出':'僅「角」個人支出（魚丸代墊）',isPersonal:true};
+ return {text:payer==='魚丸'?'僅「魚丸」個人支出':'僅「魚丸」個人支出（角代墊）',isPersonal:true};
+}
 function renderExpenses(){
- const total=expenses.reduce((s,e)=>s+e.amount,0);
- const sharedSum=expenses.filter(e=>e.split==='both').reduce((s,e)=>s+e.amount,0);
+ const total=expenses.reduce((s,e)=>s+Number(e.amount||0),0);
+ const sharedSum=expenses.filter(e=>e.split==='both').reduce((s,e)=>s+Number(e.amount||0),0);
  const personalSum=total-sharedSum;
-
  document.getElementById('grandTotal').textContent=money(total);
- document.getElementById('expenseCount').textContent=expenses.length?`共 ${expenses.length} 筆紀錄・${toTwdHint(total)}`:'尚無紀錄';
+ document.getElementById('expenseCount').textContent=expenses.length?`共 ${expenses.length} 筆紀錄・${currencyHint(total)}`:'尚無紀錄';
  document.getElementById('dailyAverage').textContent=money(total/5);
- document.getElementById('dailyTwdHint').textContent=toTwdHint(total/5);
+ document.getElementById('dailyTwdHint').textContent=currencyHint(total/5);
  document.getElementById('sharedTotal').textContent=money(sharedSum);
  document.getElementById('personalTotalHint').textContent=`個人獨立支出 ${money(personalSum)}`;
-
- // 類別支出統計
  const cats=['吃吃喝喝','交通','購物','按摩／美容','住宿','門票／體驗','其他'];
- const catTotals=cats
-  .map(c=>({name:c,total:expenses.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)}))
-  .filter(x=>x.total>0)
-  .sort((a,b)=>b.total-a.total);
-
- document.getElementById('categoryBreakdown').innerHTML=catTotals.length
-  ? catTotals.map(x=>`
-   <div class="category-row">
-    <span>${x.name}</span>
-    <div class="category-track"><div class="category-fill" style="width:${total?x.total/total*100:0}%"></div></div>
-    <span class="category-value">${(x.total/total*100).toFixed(0)}%｜${money(x.total)}</span>
-   </div>`).join('')
-  : '<p class="empty">新增花費後，這裡會顯示各類別占比與金額。</p>';
-
- // 每日花費統計
- const daily=Array.from({length:5},(_,i)=>({
-  day:i+1,
-  total:expenses.filter(e=>e.day===i+1).reduce((s,e)=>s+e.amount,0)
- }));
+ const catTotals=cats.map(c=>({name:c,total:expenses.filter(e=>e.category===c).reduce((s,e)=>s+Number(e.amount||0),0)})).filter(x=>x.total>0).sort((a,b)=>b.total-a.total);
+ document.getElementById('categoryBreakdown').innerHTML=catTotals.length?catTotals.map(x=>`
+  <div class="category-row"><span>${escapeHtml(x.name)}</span><div class="category-track"><div class="category-fill" style="width:${total?x.total/total*100:0}%"></div></div><span class="category-value">${(x.total/total*100).toFixed(0)}%｜${money(x.total)}</span></div>`).join(''):'<p class="empty">新增花費後，這裡會顯示各類別占比與金額。</p>';
+ const daily=Array.from({length:5},(_,i)=>({day:i+1,total:expenses.filter(e=>Number(e.day)===i+1).reduce((s,e)=>s+Number(e.amount||0),0)}));
  const maxDaily=Math.max(...daily.map(d=>d.total),0);
-
- document.getElementById('dailyBreakdown').innerHTML=daily.map(x=>`
-  <div class="daily-row">
-   <span>DAY ${x.day}</span>
-   <div class="daily-track"><div class="daily-fill" style="width:${maxDaily?x.total/maxDaily*100:0}%"></div></div>
-   <span class="daily-value">${money(x.total)}</span>
-  </div>`).join('');
-
- // 所有花費明細列表
- document.getElementById('expenseRecords').innerHTML=expenses.length
-  ? [...expenses].reverse().map(e=>{
-   const badge=getSplitLabel(e.payer,e.split);
-   return `
-   <div class="expense-record">
-    <div>
-     <strong>DAY ${e.day}｜${escapeHtml(e.name)}</strong>
-     <small>
-      <span>${escapeHtml(e.category)}・付款：<b>${escapeHtml(e.payer)}</b></span>
-      <span class="split-badge ${badge.isPersonal?'personal':''}">${badge.text}</span>
-     </small>
-    </div>
-    <span class="money">${money(e.amount)}</span>
-    <button type="button" class="delete-expense" data-id="${e.id}">刪除</button>
-   </div>`;
-  }).join('')
-  : '<p class="empty">還沒有記帳資料，新增第一筆吧！</p>';
-
- // 雙人自動結算計算（角 & 魚丸）
+ document.getElementById('dailyBreakdown').innerHTML=daily.map(x=>`<div class="daily-row"><span>DAY ${x.day}</span><div class="daily-track"><div class="daily-fill" style="width:${maxDaily?x.total/maxDaily*100:0}%"></div></div><span class="daily-value">${money(x.total)}</span></div>`).join('');
+ document.getElementById('expenseRecords').innerHTML=expenses.length?[...expenses].reverse().map(e=>{
+  const badge=getSplitLabel(e.payer,e.split);
+  return `<div class="expense-record"><div><strong>DAY ${Number(e.day)}｜${escapeHtml(e.name)}</strong><small><span>${escapeHtml(e.category)}・付款：<b>${escapeHtml(e.payer)}</b></span><span class="split-badge ${badge.isPersonal?'personal':''}">${badge.text}</span></small></div><span class="money">${money(e.amount)}</span><div class="record-actions"><button type="button" class="edit-expense" data-id="${escapeHtml(e.id)}">編輯</button><button type="button" class="delete-expense" data-id="${escapeHtml(e.id)}">刪除</button></div></div>`;
+ }).join(''):'<p class="empty">還沒有記帳資料，新增第一筆吧！</p>';
  renderSettlement();
 }
-
 function renderSettlement(){
  const container=document.getElementById('settlementSummary');
- if(!expenses.length){
-  container.innerHTML='<p class="empty">新增花費後，這裡會自動計算「角」與「魚丸」各自的墊付金額、應承擔花費及最終轉帳差額。</p>';
-  return;
- }
-
- let jiaoPaid=0, yuwanPaid=0;
- let jiaoShare=0, yuwanShare=0;
-
+ if(!expenses.length){container.innerHTML='<p class="empty">新增花費後，這裡會自動計算「角」與「魚丸」各自的墊付金額、應承擔花費及最終轉帳差額。</p>';return;}
+ let jiaoPaid=0,yuwanPaid=0,jiaoShare=0,yuwanShare=0;
  expenses.forEach(e=>{
-  if(e.payer==='角') jiaoPaid+=e.amount;
-  else yuwanPaid+=e.amount;
-
+  const amount=Math.round(Number(e.amount)||0);
+  if(e.payer==='角')jiaoPaid+=amount;else yuwanPaid+=amount;
   if(e.split==='both'){
-   jiaoShare+=e.amount/2;
-   yuwanShare+=e.amount/2;
-  }else if(e.split==='jiao'){
-   jiaoShare+=e.amount;
-  }else if(e.split==='yuwan'){
-   yuwanShare+=e.amount;
-  }
+   // 奇數元由付款人多承擔 1 VND，確保兩人的整數結算淨額必定互相抵銷
+   const half=Math.floor(amount/2),odd=amount%2;
+   jiaoShare+=half+(odd&&e.payer==='角'?1:0);
+   yuwanShare+=half+(odd&&e.payer==='魚丸'?1:0);
+  }else if(e.split==='jiao')jiaoShare+=amount;else yuwanShare+=amount;
  });
-
- // 淨差額 = 實際先墊付 - 實際應承擔（正數代表多付可收回，負數代表少付需轉出）
- const jiaoNet=Math.round(jiaoPaid-jiaoShare);
- const yuwanNet=Math.round(yuwanPaid-yuwanShare);
-
- let bannerHeadline='';
- let bannerSub='';
- if(Math.abs(jiaoNet)<1){
-  bannerHeadline='雙方已結清，無需轉帳';
-  bannerSub='角與魚丸的實際墊付金額與各自應承擔花費完全相符。';
- }else if(jiaoNet>0){
-  bannerHeadline=`魚丸 應轉帳給 角 <em>${money(jiaoNet)}</em>`;
-  bannerSub=`匯率參考：${toTwdHint(jiaoNet)}（1 TWD ≈ 780 VND）`;
- }else{
-  const transferAmt=Math.abs(jiaoNet);
-  bannerHeadline=`角 應轉帳給 魚丸 <em>${money(transferAmt)}</em>`;
-  bannerSub=`匯率參考：${toTwdHint(transferAmt)}（1 TWD ≈ 780 VND）`;
- }
-
- const formatDiffBadge=(net)=>{
-  if(Math.abs(net)<1) return '<span class="person-diff zero">已平衡 ₫0</span>';
-  if(net>0) return `<span class="person-diff plus">多墊付 ＋${money(net)}</span>`;
-  return `<span class="person-diff minus">待補付 －${money(Math.abs(net))}</span>`;
- };
-
- container.innerHTML=`
-  <div class="settle-banner">
-   <div class="settle-banner-title">最終結算建議</div>
-   <div class="settle-banner-result">${bannerHeadline}</div>
-   <div class="settle-banner-sub">${bannerSub}</div>
-  </div>
-  <div class="person-cards">
-   <div class="person-card">
-    <div class="person-card-head">
-     <span class="person-name"><span class="person-dot"></span>角</span>
-     ${formatDiffBadge(jiaoNet)}
-    </div>
-    <div class="person-metric"><span>實際先墊付總額</span><strong>${money(jiaoPaid)}</strong></div>
-    <div class="person-metric"><span>實際應承擔花費</span><strong>${money(jiaoShare)}</strong></div>
-   </div>
-   <div class="person-card">
-    <div class="person-card-head">
-     <span class="person-name"><span class="person-dot fishball"></span>魚丸</span>
-     ${formatDiffBadge(yuwanNet)}
-    </div>
-    <div class="person-metric"><span>實際先墊付總額</span><strong>${money(yuwanPaid)}</strong></div>
-    <div class="person-metric"><span>實際應承擔花費</span><strong>${money(yuwanShare)}</strong></div>
-   </div>
-  </div>
- `;
+ const jiaoNet=jiaoPaid-jiaoShare; // 正數代表角多墊付
+ const yuwanNet=yuwanPaid-yuwanShare;
+ let headline='',sub='';
+ if(jiaoNet===0){headline='雙方已結清，無需轉帳';sub='角與魚丸的墊付金額與應承擔花費相符。';}
+ else if(jiaoNet>0){headline=`魚丸 應轉帳給 角 <em>${money(jiaoNet)}</em>`;sub=`參考匯率：1 TWD ≈ ${EXCHANGE_RATE.toLocaleString('en-US')} VND（估算）`;}
+ else{headline=`角 應轉帳給 魚丸 <em>${money(-jiaoNet)}</em>`;sub=`參考匯率：1 TWD ≈ ${EXCHANGE_RATE.toLocaleString('en-US')} VND（估算）`;}
+ const badge=net=>net===0?`<span class="person-diff zero">已平衡 ${money(0)}</span>`:net>0?`<span class="person-diff plus">多墊付 ＋${money(net)}</span>`:`<span class="person-diff minus">待補付 －${money(-net)}</span>`;
+ container.innerHTML=`<div class="settle-banner"><div class="settle-banner-title">最終結算建議</div><div class="settle-banner-result">${headline}</div><div class="settle-banner-sub">${sub}</div></div><div class="person-cards"><div class="person-card"><div class="person-card-head"><span class="person-name"><span class="person-dot"></span>角</span>${badge(jiaoNet)}</div><div class="person-metric"><span>實際先墊付總額</span><strong>${money(jiaoPaid)}</strong></div><div class="person-metric"><span>實際應承擔花費</span><strong>${money(jiaoShare)}</strong></div></div><div class="person-card"><div class="person-card-head"><span class="person-name"><span class="person-dot fishball"></span>魚丸</span>${badge(yuwanNet)}</div><div class="person-metric"><span>實際先墊付總額</span><strong>${money(yuwanPaid)}</strong></div><div class="person-metric"><span>實際應承擔花費</span><strong>${money(yuwanShare)}</strong></div></div></div>`;
 }
-
-function escapeHtml(str){
- return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
-
-// 表單送出新增紀錄
-document.getElementById('expenseForm').addEventListener('submit',ev=>{
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+const form=document.getElementById('expenseForm');
+const editingId=document.getElementById('editingExpenseId');
+function resetExpenseForm(){form.reset();editingId.value='';document.getElementById('expenseSubmit').textContent='新增花費紀錄';document.getElementById('cancelExpenseEdit').hidden=true;}
+document.getElementById('cancelExpenseEdit').addEventListener('click',resetExpenseForm);
+form.addEventListener('submit',ev=>{
  ev.preventDefault();
- const amount=Number(document.getElementById('expenseAmount').value);
- const name=document.getElementById('expenseName').value.trim();
- if(!Number.isFinite(amount)||amount<=0||!name) return;
-
- const currentDay=document.getElementById('expenseDay').value;
- const currentPayer=document.getElementById('expensePayer').value;
-
- expenses.push({
-  id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
-  day:Number(currentDay),
-  category:document.getElementById('expenseCategory').value,
-  name,
-  amount,
-  payer:currentPayer,
-  split:document.getElementById('expenseSplit').value
- });
-
- saveExpenses();
- renderExpenses();
- document.getElementById('expenseName').value='';
- document.getElementById('expenseAmount').value='';
- document.getElementById('expenseSplit').value='both';
+ const enteredAmount=Number(document.getElementById('expenseAmount').value),name=document.getElementById('expenseName').value.trim();
+ if(!Number.isFinite(enteredAmount)||enteredAmount<=0||!name||(currencyMode==='VND'&&!Number.isSafeInteger(enteredAmount))){alert(currencyMode==='VND'?'請輸入項目名稱及大於 0 的整數越南盾金額。':'請輸入項目名稱及大於 0 的台幣金額。');return;}
+ const amount=currencyMode==='TWD'?Math.round(enteredAmount*EXCHANGE_RATE):enteredAmount;
+ const record={day:Number(document.getElementById('expenseDay').value),category:document.getElementById('expenseCategory').value,name,amount,payer:document.getElementById('expensePayer').value,split:document.getElementById('expenseSplit').value};
+ if(editingId.value){const index=expenses.findIndex(e=>String(e.id)===editingId.value);if(index>=0)expenses[index]={...expenses[index],...record};}
+ else expenses.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),...record});
+ if(saveExpenses()){resetExpenseForm();renderExpenses();}
 });
-
-// 單筆刪除
 document.getElementById('expenseRecords').addEventListener('click',ev=>{
- const btn=ev.target.closest('.delete-expense');
- if(!btn) return;
- const id=btn.dataset.id;
- expenses=expenses.filter(e=>e.id!==id);
- saveExpenses();
- renderExpenses();
+ const edit=ev.target.closest('.edit-expense'),del=ev.target.closest('.delete-expense');
+ if(edit){const e=expenses.find(x=>String(x.id)===edit.dataset.id);if(!e)return;
+  editingId.value=String(e.id);document.getElementById('expenseDay').value=e.day;document.getElementById('expenseCategory').value=e.category;document.getElementById('expenseName').value=e.name;document.getElementById('expenseAmount').value=currencyMode==='TWD'?(e.amount/EXCHANGE_RATE).toFixed(2):e.amount;document.getElementById('expensePayer').value=e.payer;document.getElementById('expenseSplit').value=e.split;document.getElementById('expenseSubmit').textContent='儲存修改';document.getElementById('cancelExpenseEdit').hidden=false;form.scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if(del){if(!confirm('確定刪除這筆花費紀錄嗎？'))return;expenses=expenses.filter(e=>String(e.id)!==del.dataset.id);saveExpenses();renderExpenses();}
 });
-
-// 清空全部（使用無印風格自訂確認視窗）
+// JSON 備份：匯出可在另一台裝置匯入
+ document.getElementById('exportExpenses').addEventListener('click',()=>{
+  const payload={app:'胡志明慢慢走旅行手帖',version:1,exportedAt:new Date().toISOString(),expenses};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`胡志明旅行記帳備份_${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ });
+document.getElementById('importExpensesBtn').addEventListener('click',()=>document.getElementById('importExpensesFile').click());
+document.getElementById('importExpensesFile').addEventListener('change',async ev=>{
+ const file=ev.target.files?.[0];if(!file)return;
+ try{const parsed=JSON.parse(await file.text()),list=Array.isArray(parsed)?parsed:parsed.expenses;
+  if(!Array.isArray(list)||!list.every(e=>e&&typeof e.name==='string'&&Number.isFinite(Number(e.amount))&&Number(e.amount)>0&&['角','魚丸'].includes(e.payer)&&['both','jiao','yuwan'].includes(e.split))){throw new Error('格式不正確');}
+  if(!confirm(`備份內有 ${list.length} 筆紀錄。匯入會取代目前這台裝置的記帳資料，確定繼續嗎？`))return;
+  expenses=list.map((e,i)=>({...e,id:String(e.id||`import-${Date.now()}-${i}`),day:Math.min(5,Math.max(1,Number(e.day)||1)),amount:Math.round(Number(e.amount))}));
+  if(saveExpenses())renderExpenses();
+ }catch(err){alert('匯入失敗：檔案不是有效的旅行記帳備份。');}finally{ev.target.value='';}
+ });
 const confirmModal=document.getElementById('confirmModal');
-document.getElementById('clearExpenses').addEventListener('click',()=>{
- if(!expenses.length) return;
- confirmModal.classList.add('show');
-});
-document.getElementById('modalCancel').addEventListener('click',()=>{
- confirmModal.classList.remove('show');
-});
-document.getElementById('modalConfirm').addEventListener('click',()=>{
- expenses=[];
- saveExpenses();
- renderExpenses();
- confirmModal.classList.remove('show');
-});
-confirmModal.addEventListener('click',ev=>{
- if(ev.target===confirmModal) confirmModal.classList.remove('show');
-});
-
+document.getElementById('clearExpenses').addEventListener('click',()=>{if(expenses.length)confirmModal.classList.add('show');});
+document.getElementById('modalCancel').addEventListener('click',()=>confirmModal.classList.remove('show'));
+document.getElementById('modalConfirm').addEventListener('click',()=>{expenses=[];saveExpenses();renderExpenses();confirmModal.classList.remove('show');resetExpenseForm();});
+confirmModal.addEventListener('click',ev=>{if(ev.target===confirmModal)confirmModal.classList.remove('show');});
 renderExpenses();
 </script>
 </body>

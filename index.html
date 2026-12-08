@@ -433,11 +433,25 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
      <button id="clearExpenses" type="button" class="subtle-btn">清空全部紀錄</button>
     </div>
    </div>
-   <p class="expense-hint storage-note">資料目前儲存在這台裝置的瀏覽器中；若要換手機或清除瀏覽資料，請先匯出備份，再於另一台裝置匯入。此版本不會自動跨裝置同步。</p>
+   <p class="expense-hint storage-note">未登入時資料會儲存在這台裝置；登入旅行帳號後，記帳與行程勾選會自動同步至其他裝置。仍建議定期匯出備份。</p>
    <div id="expenseRecords"><p class="empty">還沒有記帳資料，新增第一筆吧！</p></div>
   </div>
  </section>
 
+ <section id="cloudSyncPanel" style="margin:28px auto 18px;max-width:560px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fffdf8;">
+  <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;">☁️ 雙人雲端同步</div>
+  <p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 12px;">登入同一組旅行帳號，就能在兩支手機同步記帳與行程勾選。第一次登入會將這台裝置現有的資料上傳到雲端。</p>
+  <div id="cloudLoginFields" style="display:grid;gap:8px;">
+   <input id="cloudEmail" type="email" autocomplete="username" placeholder="旅行帳號 Email" value="chiaotaiyi@gmail.com" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:white;font:inherit;">
+   <input id="cloudPassword" type="password" autocomplete="current-password" placeholder="旅行帳號密碼" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:white;font:inherit;">
+   <button id="cloudLoginBtn" type="button" style="padding:11px;border:0;border-radius:9px;background:var(--olive);color:white;font:inherit;cursor:pointer;">登入並啟用同步</button>
+  </div>
+  <div id="cloudSignedIn" hidden style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+   <span id="cloudAccount" style="font-size:12px;color:var(--ink);"></span>
+   <button id="cloudLogoutBtn" type="button" style="padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);cursor:pointer;">登出</button>
+  </div>
+  <div id="cloudSyncStatus" role="status" aria-live="polite" style="font-size:12px;color:var(--muted);margin-top:10px;">尚未登入，資料目前只存在這台裝置。</div>
+ </section>
  <div class="footer">TAKE YOUR TIME · ENJOY THE LITTLE THINGS</div>
 </main>
 
@@ -453,6 +467,8 @@ h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);
  </div>
 </div>
 
+<style>[hidden]{display:none!important}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // 分頁切換
 const tabs=[...document.querySelectorAll('.day-tab')], panels=[...document.querySelectorAll('.day-panel')];
@@ -461,6 +477,87 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
  panels.forEach((p,i)=>p.classList.toggle('active',i===Number(t.dataset.day)));
  window.scrollTo({top:document.querySelector('.day-tabs').offsetTop-8,behavior:'smooth'});
 }));
+
+// Supabase 雲端同步設定（前端僅使用 Publishable Key，絕不放入 Secret Key）
+const SUPABASE_URL='https://gkwykndikypnacsvxacx.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_8whVb6fb8-EetCx--v_Txg_TfWCMXm6';
+let cloudClient=null, cloudUser=null, cloudTimer=null, applyingRemote=false, cloudChannel=null;
+const cloudStatus=(message)=>{const el=document.getElementById('cloudSyncStatus');if(el)el.textContent=message;};
+function getChecklistSnapshot(){const result={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('hcm27-day'))result[k]=localStorage.getItem(k);}return result;}
+function applyChecklistSnapshot(data){
+ const saved=data&&typeof data==='object'?data:{};
+ Object.keys(saved).filter(k=>k.startsWith('hcm27-day')).forEach(k=>localStorage.removeItem(k));
+ Object.entries(saved).forEach(([k,v])=>{if(k.startsWith('hcm27-day')&&v!==null)localStorage.setItem(k,String(v));});
+ panels.forEach((p,i)=>{p.querySelectorAll('.stop').forEach(stop=>{const c=stop.querySelector('.check');if(c)c.checked=localStorage.getItem(checklistKey(i,stop))==='1';});update(p);});
+}
+function scheduleCloudSave(){
+ if(!cloudUser||!cloudClient||applyingRemote)return;
+ clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloudNow,650);
+}
+async function saveCloudNow(){
+ if(!cloudUser||!cloudClient||applyingRemote)return;
+ const checklist=getChecklistSnapshot();checklist.__currencyMode=currencyMode;
+ const {error}=await cloudClient.from('trip_sync').upsert({user_id:cloudUser.id,expenses,checklist,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(error){console.error('Cloud sync failed',error);cloudStatus('雲端同步失敗：'+error.message+'。本機資料仍有保留。');}
+ else cloudStatus('已同步至雲端 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+}
+async function loadCloudData(){
+ cloudStatus('正在讀取雲端資料…');
+ const {data,error}=await cloudClient.from('trip_sync').select('expenses,checklist,updated_at').eq('user_id',cloudUser.id).maybeSingle();
+ if(error){cloudStatus('讀取雲端失敗：'+error.message);return;}
+ if(!data){await saveCloudNow();cloudStatus('已將這台裝置原有的記帳與行程勾選上傳至雲端。');return;}
+ applyingRemote=true;
+ try{
+  expenses=Array.isArray(data.expenses)?data.expenses:[];
+  localStorage.setItem(expenseKey,JSON.stringify(expenses));
+  const checklist=data.checklist&&typeof data.checklist==='object'?{...data.checklist}:{};
+  const mode=checklist.__currencyMode;delete checklist.__currencyMode;
+  applyChecklistSnapshot(checklist);
+  if(mode==='TWD'||mode==='VND'){currencyMode=mode;localStorage.setItem('hcm27-currency-mode',mode);updateCurrencyUI();}
+  renderExpenses();
+ }finally{applyingRemote=false;}
+ cloudStatus('已載入雲端資料，這台裝置已啟用同步。');
+}
+async function startCloudSync(){
+ if(!window.supabase?.createClient){cloudStatus('雲端元件載入失敗，請確認網路連線後重新整理。');return;}
+ cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const {data:{session},error}=await cloudClient.auth.getSession();
+ if(error){cloudStatus('登入狀態讀取失敗：'+error.message);return;}
+ if(session?.user)await activateCloudUser(session.user);
+}
+async function activateCloudUser(user){
+ cloudUser=user;
+ document.getElementById('cloudLoginFields').hidden=true;
+ document.getElementById('cloudSignedIn').hidden=false;
+ document.getElementById('cloudAccount').textContent='同步帳號：'+user.email;
+ await loadCloudData();
+ if(cloudChannel)await cloudClient.removeChannel(cloudChannel);
+ cloudChannel=cloudClient.channel('trip-sync-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'trip_sync',filter:'user_id=eq.'+user.id},payload=>{
+  if(payload.new&&payload.new.user_id===user.id){
+   const row=payload.new;applyingRemote=true;
+   try{expenses=Array.isArray(row.expenses)?row.expenses:[];localStorage.setItem(expenseKey,JSON.stringify(expenses));const c=row.checklist&&typeof row.checklist==='object'?{...row.checklist}:{};const mode=c.__currencyMode;delete c.__currencyMode;applyChecklistSnapshot(c);if(mode==='TWD'||mode==='VND'){currencyMode=mode;localStorage.setItem('hcm27-currency-mode',mode);updateCurrencyUI();}renderExpenses();cloudStatus('已接收另一台裝置的最新資料。');}
+   finally{applyingRemote=false;}
+  }
+ }).subscribe();
+}
+document.getElementById('cloudLoginBtn').addEventListener('click',async()=>{
+ const email=document.getElementById('cloudEmail').value.trim(),password=document.getElementById('cloudPassword').value;
+ if(!email||!password){cloudStatus('請輸入旅行帳號 Email 與密碼。');return;}
+ if(!cloudClient){if(!window.supabase?.createClient){cloudStatus('雲端元件尚未載入，請重新整理頁面。');return;}cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);}
+ const btn=document.getElementById('cloudLoginBtn');btn.disabled=true;btn.textContent='登入中…';
+ const {data,error}=await cloudClient.auth.signInWithPassword({email,password});
+ btn.disabled=false;btn.textContent='登入並啟用同步';document.getElementById('cloudPassword').value='';
+ if(error){cloudStatus('登入失敗：'+error.message);return;}
+ await activateCloudUser(data.user);
+});
+document.getElementById('cloudLogoutBtn').addEventListener('click',async()=>{
+ if(cloudChannel)await cloudClient.removeChannel(cloudChannel);cloudChannel=null;cloudUser=null;
+ const {error}=await cloudClient.auth.signOut();
+ document.getElementById('cloudLoginFields').hidden=false;document.getElementById('cloudSignedIn').hidden=true;
+ cloudStatus(error?'登出時發生問題：'+error.message:'已登出，資料仍保留在這台裝置。');
+});
+window.addEventListener('focus',()=>{if(cloudUser)loadCloudData();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudUser)loadCloudData();});
 
 // 以景點名稱建立勾選儲存鍵，避免單純調整卡片順序就套錯勾選狀態
 const checklistKey=(day,stop)=>{
@@ -481,14 +578,14 @@ panels.forEach((p,i)=>{
   const saved=localStorage.getItem(key);
   c.checked=saved!==null?saved==='1':localStorage.getItem(oldKey)==='1';
   if(saved===null&&c.checked)localStorage.setItem(key,'1');
-  c.addEventListener('change',()=>{localStorage.setItem(key,c.checked?'1':'0');update(p)});
+  c.addEventListener('change',()=>{localStorage.setItem(key,c.checked?'1':'0');update(p);scheduleCloudSave();});
  });
  p.querySelector('.reset').addEventListener('click',()=>{
   p.querySelectorAll('.stop').forEach((stop,j)=>{
    const c=stop.querySelector('.check'); if(!c)return;
    c.checked=false;localStorage.removeItem(checklistKey(i,stop));localStorage.removeItem(`hcm27-day${i}-stop${j}`);
   });
-  update(p);
+  update(p);scheduleCloudSave();
  });
  update(p);
 });
@@ -534,7 +631,7 @@ document.querySelectorAll('[data-currency]').forEach(btn=>btn.addEventListener('
  const hadValue=amountInput.value.trim()!==''&&Number.isFinite(currentValue);
  const oldMode=currencyMode;
  const editingExpense=expenses.find(e=>String(e.id)===document.getElementById('editingExpenseId').value);
- currencyMode=next;localStorage.setItem('hcm27-currency-mode',currencyMode);
+ currencyMode=next;localStorage.setItem('hcm27-currency-mode',currencyMode);scheduleCloudSave();
  updateCurrencyUI();
  if(editingExpense){
   amountInput.value=currencyMode==='TWD'?(editingExpense.amount/EXCHANGE_RATE).toFixed(2):editingExpense.amount;
@@ -546,7 +643,7 @@ document.querySelectorAll('[data-currency]').forEach(btn=>btn.addEventListener('
 }));
 updateCurrencyUI();
 const saveExpenses=()=>{
- try{localStorage.setItem(expenseKey,JSON.stringify(expenses));return true;}
+ try{localStorage.setItem(expenseKey,JSON.stringify(expenses));scheduleCloudSave();return true;}
  catch(e){alert('儲存失敗：瀏覽器儲存空間可能已滿。請先匯出備份。');return false;}
 };
 function getSplitLabel(payer,split){
@@ -643,6 +740,7 @@ document.getElementById('modalCancel').addEventListener('click',()=>confirmModal
 document.getElementById('modalConfirm').addEventListener('click',()=>{expenses=[];saveExpenses();renderExpenses();confirmModal.classList.remove('show');resetExpenseForm();});
 confirmModal.addEventListener('click',ev=>{if(ev.target===confirmModal)confirmModal.classList.remove('show');});
 renderExpenses();
+startCloudSync();
 </script>
 </body>
 </html>

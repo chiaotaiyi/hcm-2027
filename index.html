@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f2e9">
+<title>胡志明・慢慢走｜五天四夜旅行手帖</title>
+<style>
+:root{
+ --paper:#f5f2e9;--card:#fffdf7;--ink:#393a32;--muted:#858477;
+ --olive:#78816a;--olive-light:#e8eadf;--sand:#e8dfcf;--line:#e6e0d4;
+ --rust:#b8795e;--rust-light:#f7ece7;--shadow:0 8px 26px rgba(70,62,45,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+button,a,select,input{font:inherit}
+.hero{padding:42px 20px 30px;background:linear-gradient(135deg,#e9e5d8,#f7f4ec 60%,#e4e6d9);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(120,129,106,.25);border-radius:50%;right:-75px;top:-105px;box-shadow:0 0 0 22px rgba(120,129,106,.04),0 0 0 48px rgba(120,129,106,.04)}
+.hero-inner{max-width:1050px;margin:auto;position:relative;z-index:1}
+.eyebrow{letter-spacing:.22em;font-size:11px;color:var(--olive);font-weight:700}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,48px);font-weight:500;letter-spacing:.08em;margin:8px 0 4px}
+.subtitle{color:#777568;font-size:14px;letter-spacing:.08em}
+.trip-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pill{border:1px solid #d8d2c4;border-radius:30px;padding:5px 12px;font-size:12px;color:#69695d;background:rgba(255,253,247,.58)}
+.wrap{max-width:1050px;margin:0 auto;padding:22px 16px 70px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.info small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em}
+.info strong{display:block;font-size:14px;margin-top:3px;font-weight:600}
+.info a{color:var(--olive);text-decoration:none}
+.day-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin}
+.day-tab{flex:1;min-width:82px;border:1px solid var(--line);background:#fbf9f2;border-radius:12px;padding:10px 8px;color:#777568;cursor:pointer;transition:.2s}
+.day-tab b{display:block;font-size:15px;color:inherit}
+.day-tab span{font-size:11px}
+.day-tab.active{background:var(--olive);color:white;border-color:var(--olive);box-shadow:0 5px 14px #78816a33}
+.day-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 2px 16px}
+.day-heading h2{font-family:"Noto Serif TC",serif;font-size:25px;font-weight:500;margin:0}
+.day-heading p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.progress{font-size:12px;color:var(--olive);white-space:nowrap}
+.progress-track{height:5px;background:#e5e1d7;border-radius:9px;margin-top:5px;overflow:hidden;width:110px}
+.progress-fill{height:100%;width:0;background:var(--olive);transition:.2s}
+.section-label{display:flex;align-items:center;gap:9px;margin:22px 0 10px;color:var(--olive);font-size:12px;letter-spacing:.14em;font-weight:700}
+.section-label:after{content:"";height:1px;background:var(--line);flex:1}
+.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;box-shadow:var(--shadow);position:relative;min-width:0;transition:opacity .2s,background .2s}
+.stop.done{opacity:.62;background:#f0efe8}
+.stop-top{display:flex;align-items:flex-start;gap:10px}
+.check{appearance:none;width:19px;height:19px;flex:0 0 19px;border:1.5px solid #b9b5a8;border-radius:50%;margin:3px 0 0;cursor:pointer;position:relative;background:transparent}
+.check:checked{background:var(--olive);border-color:var(--olive)}
+.check:checked:after{content:"✓";position:absolute;color:white;font-size:12px;left:3px;top:-1px}
+.stop-main{min-width:0;flex:1}
+.time{font-size:11px;color:var(--rust);letter-spacing:.08em;font-weight:700}
+.stop h3{font-size:15px;font-weight:650;margin:1px 0 3px;line-height:1.45}
+.stop.done h3{text-decoration:line-through}
+.note{font-size:12px;color:var(--muted);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tag{font-size:10px;background:var(--olive-light);color:#68715c;border-radius:20px;padding:2px 8px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 0 29px}
+.map-link,.detail-btn{font-size:11px;text-decoration:none;border-radius:20px;padding:5px 10px;display:inline-flex;align-items:center;gap:4px;transition:background .15s}
+.map-link{background:#e8eadf;color:#59634e}
+.map-link:hover{background:#dce0cf}
+.detail-btn{border:1px solid var(--line);color:#777568;background:transparent;cursor:pointer}
+.day-panel{display:none}.day-panel.active{display:block}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tools button{border:1px solid var(--line);background:transparent;border-radius:20px;padding:7px 12px;color:#777568;font-size:11px;cursor:pointer}
+.tools button:hover{background:var(--olive-light)}
+.footer{margin-top:35px;text-align:center;color:#999486;font-size:11px;letter-spacing:.1em}
+
+/* 記帳與雙人分帳區樣式 */
+.expense-area{margin-top:42px;border-top:1px solid var(--line);padding-top:30px}
+.expense-summary{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px;margin:14px 0}
+.expense-total,.expense-stat,.expense-card,.expense-form-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.expense-total{background:#e9ebdf}.expense-total small,.expense-stat small{display:block;color:#777568;font-size:11px}
+.expense-total strong{font-size:26px;color:#59634e;font-variant-numeric:tabular-nums}.expense-stat strong{display:block;font-size:18px;margin-top:7px;font-variant-numeric:tabular-nums}
+.expense-total span,.expense-stat span{display:block;font-size:11px;color:#777568;margin-top:2px}
+.expense-layout{display:grid;grid-template-columns:minmax(270px,.92fr) minmax(0,1.08fr);gap:12px}
+.expense-form-card h3,.expense-card h3{font-size:15px;margin:0 0 13px;font-weight:650}
+#expenseForm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#expenseForm label{font-size:11px;color:#777568;display:flex;flex-direction:column;gap:4px}
+#expenseForm label.full-span{grid-column:span 2}
+#expenseForm input,#expenseForm select{width:100%;border:1px solid var(--line);background:#fbf9f2;border-radius:8px;padding:9px 10px;color:var(--ink);font-size:13px;min-width:0;outline:none;transition:border-color .15s}
+#expenseForm input:focus,#expenseForm select:focus{border-color:var(--olive);background:#fffdf7}
+.expense-submit{grid-column:span 2;border:0;background:var(--olive);color:white;padding:11px;border-radius:9px;cursor:pointer;font-weight:500;letter-spacing:.04em;transition:opacity .15s}
+.expense-submit:hover{opacity:.92}
+.expense-hint{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.expense-results{display:grid;gap:12px}
+.category-row{display:grid;grid-template-columns:82px 1fr 112px;gap:8px;align-items:center;margin:10px 0;font-size:11px}
+.category-track,.daily-track{height:7px;background:#ebe7dd;border-radius:8px;overflow:hidden}
+.category-fill,.daily-fill{height:100%;background:var(--olive);border-radius:8px;transition:width .3s ease}
+.category-value{text-align:right;color:#777568;font-variant-numeric:tabular-nums}
+.daily-row{display:grid;grid-template-columns:64px 1fr 96px;gap:8px;align-items:center;margin:9px 0;font-size:11px}
+.daily-value{text-align:right;font-variant-numeric:tabular-nums;color:#777568}
+.records-card,.settle-card{margin-top:12px}
+.records-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.records-head h3{margin:0}
+.subtle-btn{background:transparent;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:11px;color:#777568;cursor:pointer;transition:background .15s}
+.subtle-btn:hover{background:var(--olive-light)}
+.expense-record{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:11px 0;font-size:12px}
+.expense-record strong{display:block;font-size:13px;margin-bottom:2px}
+.expense-record small{color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.split-badge{display:inline-block;padding:1px 7px;border-radius:12px;font-size:10px;background:var(--olive-light);color:#59634e}
+.split-badge.personal{background:var(--rust-light);color:#9c5f46}
+.expense-record .money{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.delete-expense{border:1px solid var(--line);background:transparent;color:#a36f5c;border-radius:14px;padding:3px 9px;cursor:pointer;font-size:11px}
+.delete-expense:hover{background:var(--rust-light)}
+
+/* 雙人結算看板樣式 */
+.settle-banner{background:#e9ebdf;border:1px solid #d4d9c7;border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.settle-banner-title{font-size:12px;color:#59634e;font-weight:600;letter-spacing:.05em}
+.settle-banner-result{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:600;color:var(--ink)}
+.settle-banner-result em{font-style:normal;color:var(--rust);font-family:"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.settle-banner-sub{width:100%;font-size:11px;color:#69695d;margin-top:2px}
+.person-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.person-card{background:#fbf9f2;border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.person-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.person-name{font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.person-dot{width:8px;height:8px;border-radius:50%;background:var(--olive)}
+.person-dot.fishball{background:var(--rust)}
+.person-diff{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.person-diff.plus{background:#e3eadb;color:#4f5e42}
+.person-diff.minus{background:#f7e7e1;color:#a35b40}
+.person-diff.zero{background:#ece9e0;color:#777568}
+.person-metric{display:flex;justify-content:space-between;font-size:12px;margin:5px 0;color:#666559}
+.person-metric strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.empty{font-size:12px;color:var(--muted);margin:4px 0}
+
+/* 無印風格自訂確認對話框（取代系統 confirm） */
+.muji-modal-backdrop{position:fixed;inset:0;background:rgba(57,58,50,.35);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
+.muji-modal-backdrop.show{display:flex}
+.muji-modal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:340px;width:100%;box-shadow:0 16px 40px rgba(45,40,30,.18)}
+.muji-modal h4{margin:0 0 8px;font-size:16px;font-family:"Noto Serif TC",serif}
+.muji-modal p{margin:0 0 16px;font-size:13px;color:#666559}
+.muji-modal-actions{display:flex;justify-content:flex-end;gap:8px}
+.muji-modal-actions button{border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.muji-modal-actions button.confirm-danger{background:var(--rust);border-color:var(--rust);color:white}
+
+@media(max-width:650px){
+ .hero{padding:32px 18px 24px}.wrap{padding:16px 12px 50px}
+ .info-grid{grid-template-columns:1fr 1fr}.info:last-child{grid-column:span 2}
+ .timeline{grid-template-columns:1fr}
+ .day-heading h2{font-size:22px}
+ .day-tab{min-width:68px;padding:8px 6px}
+ .expense-summary{grid-template-columns:1fr 1fr}.expense-total{grid-column:span 2}
+ .expense-layout{grid-template-columns:1fr}
+ .expense-stat strong{font-size:16px}
+ .category-row{grid-template-columns:72px 1fr 102px}
+ .daily-row{grid-template-columns:56px 1fr 86px}
+ .person-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">TRAVEL JOURNAL · VIETNAM</div>
+  <h1>胡志明・慢慢走</h1>
+  <div class="subtitle">五天四夜旅行手帖　｜　2027.01.08 — 01.12</div>
+  <div class="trip-meta"><span class="pill">越南・胡志明市</span><span class="pill">5 DAYS 4 NIGHTS</span><span class="pill">角 ＆ 魚丸</span><span class="pill">Grab ＋ Walking</span></div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="info-grid">
+  <div class="info"><small>FLIGHT OUTBOUND</small><strong>華航 CI0781｜07:30–10:00</strong></div>
+  <div class="info"><small>FLIGHT RETURN</small><strong>華航 CI0784｜17:15–21:40</strong></div>
+  <div class="info"><small>HOTEL · 4 NIGHTS</small><strong>The Urban Resort by CIRCADIAN</strong></div>
+ </section>
+
+ <nav class="day-tabs" aria-label="選擇日期">
+  <button class="day-tab active" data-day="0"><b>DAY 1</b><span>1/8・五</span></button>
+  <button class="day-tab" data-day="1"><b>DAY 2</b><span>1/9・六</span></button>
+  <button class="day-tab" data-day="2"><b>DAY 3</b><span>1/10・日</span></button>
+  <button class="day-tab" data-day="3"><b>DAY 4</b><span>1/11・一</span></button>
+  <button class="day-tab" data-day="4"><b>DAY 5</b><span>1/12・二</span></button>
+ </nav>
+
+ <!-- DAY 1 -->
+ <section class="day-panel active" id="day-0">
+  <div class="day-heading"><div><h2>DAY 1｜第一郡・初見胡志明</h2><p>抵達、換匯、老宅美食與市區散步</p></div><div class="progress">完成 <span class="count">0/0</span><div class="progress-track"><div class="progress-fill"></div></div></div></div>
+  <div class="tools"><span class="note">今天的步調：先安頓好，再慢慢逛。</span><button class="reset">重設本日勾選</button></div>
+
+  <div class="section-label">上午 · ARRIVAL</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">07:30 – 10:00</div><h3>搭乘華航 CI0781 抵達胡志明市</h3><p class="note">機上早餐｜抵達後搭機場接送至飯店寄放行李</p><div class="tags"><span class="tag">航班</span><span class="tag">機場接送</span></div></div></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午</div><h3>Hung Long Money Exchange</h3><p class="note">搭計程車約 14 分鐘換匯</p><div class="tags"><span class="tag">換匯</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hung+Long+Money+Exchange+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+  </div>
+
+  <div class="section-label">午餐 · LUNCH</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">中午</div><h3>Cuc Gach Restaurant</h3><p class="note">搭車約 18 分鐘｜必比登推薦越南菜</p><div class="tags"><span class="tag">越南料理</span><span class="tag">必比登推薦</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cuc+Gach+Restaurant+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">15:00</div><h3>Nailtopia Magic Nail Salon</h3><p class="note">徒步約 3 分鐘｜美甲（73 Đặng Dung, Tân Định）</p><div class="tags"><span class="tag">美甲</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=73+%C4%90%E1%BA%B7ng+Dung%2C+T%C3%A2n+%C4%90%E1%BB%8Bnh%2C+H%E1%BB%93+Ch%C3%AD+Minh+70000%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
+  </div>
+
+  <div class="section-label">下午 · CITY WALK</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">下午</div><h3>Vintage Club・新定市場</h3><p class="note">沿路逛街，感受市區日常風景</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tan+Dinh+Market+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">下午茶</div><h3>粉紅教堂・Cộng Coffee</h3><p class="note">GS25 便利商店 2F 有冷氣，可拍到整棟建築；咖啡店若沒位子就去 GS25。</p><div class="tags"><span class="tag">拍照</span><span class="tag">咖啡</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tan+Dinh+Church+Cong+Caphe+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+  </div>
+
+  <div class="section-label">晚餐・晚上 · EVENING</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚餐</div><h3>Bánh Mì Huynh Hoa</h3><p class="note">越南三明治</p><div class="tags"><span class="tag">小吃</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Banh+Mi+Huynh+Hoa+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚上</div><h3>逛街採買｜Dòng Dòng Sài Gòn 等</h3><p class="note">Dòng Dòng Sài Gòn（環保帆布包｜92/8 Phạm Ngọc Thạch）・OHQUAO（文創禮品）・ROOST（鞋）・Clothes Bar・NAGASHOES 那一排</p><div class="tags"><span class="tag">包包</span><span class="tag">文創選物</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=92%2F8+Ph%E1%BA%A1m+Ng%E1%BB%8Dc+Th%E1%BA%A1ch%2C+Xu%C3%A2n+H%C3%B2a%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Dòng Dòng Sài Gòn</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=OHQUAO+Concept+Store+Ho+Chi+Minh+City">⌖ OHQUAO 商圈</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">按摩</div><h3>Moc Kim Spa</h3><p class="note">替第一天的步行行程放鬆一下（12 L Nguyễn Thị Minh Khai）</p><div class="tags"><span class="tag">按摩</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=12+L+Nguy%E1%BB%85n+Th%E1%BB%8B+Minh+Khai%2C+S%C3%A0i+G%C3%B2n%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
+  </div>
+ </section>
+
+ <!-- DAY 2 -->
+ <section class="day-panel" id="day-1">
+  <div class="day-heading"><div><h2>DAY 2｜第一郡・購物散策</h2><p>妝髮、咖啡、女裝街與法式晚餐</p></div><div class="progress">完成 <span class="count">0/0</span><div class="progress-track"><div class="progress-fill"></div></div></div></div>
+  <div class="tools"><span class="note">今天的步調：逛街補貨，晚上吃頓好的。</span><button class="reset">重設本日勾選</button></div>
+
+  <div class="section-label">上午 · GET READY & SHOPPING</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">09:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝｜搭車約 13 分鐘去吃早餐</p><div class="tags"><span class="tag">妝髮</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">早餐</div><h3>錦麗河粉</h3><p class="note">Pho 早餐</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pho+Le+Ho+Chi+Minh+City">⌖ Google Maps 搜尋</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午</div><h3>大劇院・購物散策</h3><p class="note">Clothing Apartment、KKV、Uniqlo、MUJI、OH!SOME、the new playground</p><div class="tags"><span class="tag">購物</span><span class="tag">拍照</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Saigon+Opera+House+Ho+Chi+Minh+City">⌖ 大劇院地圖</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+New+Playground+Ho+Chi+Minh+City">⌖ The New Playground</a></div></article>
+  </div>
+
+  <div class="section-label">午餐・下午 · CAFE & SHOPPING</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">午餐／休息</div><h3>Lacàph Coffee Bar</h3><p class="note">老宅咖啡店｜151 Đồng Khởi</p><div class="tags"><span class="tag">咖啡</span><span class="tag">休息</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lacaph+Coffee+Bar+151+Dong+Khoi+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">下午</div><h3>女裝街購物</h3><p class="note">搭車前往，從 Dottie 開始一路往回逛到 NAGASHOES。</p><div class="tags"><span class="tag">女裝</span><span class="tag">購物</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dottie+Ho+Chi+Minh+City">⌖ Dottie 地圖</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NAGASHOES+Ho+Chi+Minh+City">⌖ NAGASHOES 地圖</a></div></article>
+  </div>
+
+  <div class="section-label">晚餐・晚上 · DINNER & RELAX</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚餐</div><h3>Le Jardin</h3><p class="note">搭車約 12 分鐘｜法國菜</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Le+Jardin+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚上</div><h3>BLOQ・Kofuku Home</h3><p class="note">自由逛逛</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BLOQ+Ho+Chi+Minh+City">⌖ BLOQ 地圖</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">按摩</div><h3>Mulberry Spa & Hair Studio</h3><p class="note">放鬆、整理頭髮</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mulberry+Spa+Hair+Studio+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+  </div>
+ </section>
+
+ <!-- DAY 3 -->
+ <section class="day-panel" id="day-2">
+  <div class="day-heading"><div><h2>DAY 3｜第二郡・慢逛選物店</h2><p>澳式早餐、Thảo Điền 選物與披薩</p></div><div class="progress">完成 <span class="count">0/0</span><div class="progress-track"><div class="progress-fill"></div></div></div></div>
+  <div class="tools"><span class="note">今天的步調：留一點時間給喜歡的小店。</span><button class="reset">重設本日勾選</button></div>
+
+  <div class="section-label">上午 · BREAKFAST</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">09:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝｜搭車約 16 分鐘去吃澳式早餐</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">早餐</div><h3>The Melbourne Cafe</h3><p class="note">137 Nguyễn Đình Chiểu｜澳式早餐</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Melbourne+Cafe+137+Nguyen+Dinh+Chieu+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+  </div>
+
+  <div class="section-label">上午・午餐 · THAO DIEN MORNING WALK</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午逛街</div><h3>第二郡 Thảo Điền 上午選物路線</h3><p class="note">搭車約 30 分鐘抵達｜沿途逛 Vesta Lifestyle & Gifts、0123 Complex、Copenhagen Delights HCM，以及 MÂY CONCEPT、MAROU CHOCOLAT、02 COMMONS</p><div class="tags"><span class="tag">選物</span><span class="tag">甜點咖啡</span><span class="tag">第二郡</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=34+Ng%C3%B4+Quang+Huy%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+700000%E8%B6%8A%E5%8D%97">⌖ Vesta Lifestyle & Gifts</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=06+%C4%90%E1%BA%B7ng+H%E1%BB%AFu+Ph%E1%BB%95%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+70000%E8%B6%8A%E5%8D%97">⌖ 0123 Complex</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=23+Th%E1%BA%A3o+%C4%90i%E1%BB%81n%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Copenhagen Delights HCM</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">午餐／沿路</div><h3>Thảo Điền 小店巡禮</h3><p class="note">依現場狀況安排用餐與逛店，不必趕行程。</p></div></div></article>
+  </div>
+
+  <div class="section-label">下午・晚餐 · AFTERNOON & DINNER</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">下午逛街</div><h3>Saigon Concept・hansryvn・Oishi Town</h3><p class="note">逛 Saigon Concept（Grade B 在這裡）、hansryvn、IN THE MOOD、STRESSMAMA，沿路逛到 28 Thảo Điền（Oishi Town），中途 Shake Shack 喝奶昔</p><div class="tags"><span class="tag">服飾選物</span><span class="tag">下午茶</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=14+Tr%E1%BA%A7n+Ng%E1%BB%8Dc+Di%E1%BB%87n%2C+P.+Ph%C3%BA+Thu%E1%BA%ADn%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+700000%E8%B6%8A%E5%8D%97">⌖ Saigon Concept</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=3+Tr%E1%BA%A7n+Ng%E1%BB%8Dc+Di%E1%BB%87n%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ hansryvn</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=28+Thao+Dien+Oishi+Town+Ho+Chi+Minh+City">⌖ Oishi Town</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚餐</div><h3>4P’s Pizza</h3><p class="note">披薩晚餐</p><div class="tags"><span class="tag">晚餐</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pizza+4P%27s+Thao+Dien+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+  </div>
+
+  <div class="section-label">晚上・宵夜 · NIGHT</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚上</div><h3>BLOQ・Kofuku Home</h3><p class="note">回到市區後自由逛逛</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BLOQ+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">按摩</div><h3>An Miên spa</h3><p class="note">按摩放鬆（Sát Chùa Thiện Hạnh, Số 16/22b Đinh Tiên Hoàng, Quận 1）</p><div class="tags"><span class="tag">按摩</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=S%C3%A1t+Ch%C3%B9a+Thi%E1%BB%87n+H%E1%BA%A1nh%2C+S%E1%BB%91+16%2F22b+%C4%90inh+Ti%C3%AAn+Ho%C3%A0ng%2C+Qu%E1%BA%ADn+1%2C+H%E1%BB%93+Ch%C3%AD+Minh+71007%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">宵夜</div><h3>PHỞ VIỆT NAM</h3><p class="note">必比登推薦 Pho</p><div class="tags"><span class="tag">必比登推薦</span><span class="tag">河粉</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pho+Viet+Nam+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+  </div>
+ </section>
+
+ <!-- DAY 4 -->
+ <section class="day-panel" id="day-3">
+  <div class="day-heading"><div><h2>DAY 4｜市區・最後採買與放鬆</h2><p>咖啡、文創小店、按摩與螃蟹冬粉</p></div><div class="progress">完成 <span class="count">0/0</span><div class="progress-track"><div class="progress-fill"></div></div></div></div>
+  <div class="tools"><span class="note">今天的步調：累了就先按摩，購物彈性安排。</span><button class="reset">重設本日勾選</button></div>
+
+  <div class="section-label">上午 · COFFEE & SHOPPING</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">09:00</div><h3>NaH Makeup Academy</h3><p class="note">化妝｜搭車約 4 分鐘去喝蛋咖啡</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=NaH+Makeup+Academy+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">早餐</div><h3>Little Egg Coffee（Little HaNoi Egg Coffee）</h3><p class="note">蛋咖啡（167 Ký Con, Bến Thành）</p><div class="tags"><span class="tag">蛋咖啡</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=167+K%C3%BD+Con%2C+B%E1%BA%BFn+Th%C3%A0nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+700000%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午</div><h3>散步逛街</h3><p class="note">waa. studio・TRIO JI・Star Kitchen Souvenir Gift Shop</p><div class="tags"><span class="tag">選物</span><span class="tag">伴手禮</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=waa+studio+Ho+Chi+Minh+City">⌖ waa. studio</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Star+Kitchen+Souvenir+Gift+Shop+Ho+Chi+Minh+City">⌖ Star Kitchen</a></div></article>
+  </div>
+
+  <div class="section-label">午餐・下午 · REST & OPTIONAL SHOPPING</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">午餐</div><h3>彈性用餐</h3><p class="note">依上午逛街狀況安排</p></div></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">下午</div><h3>MIUMIU SPA 5</h3><p class="note">第五天行程前先去按摩，讓自己休息一下。</p><div class="tags"><span class="tag">按摩</span><span class="tag">放鬆</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MIUMIU+SPA+5+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">不累再去（備案）</div><h3>Vesta Lifestyle & Gifts</h3><p class="note">Day 3 已安排第二郡行程，此處保留彈性備案（34 Ngô Quang Huy, An Khánh）。</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=34+Ng%C3%B4+Quang+Huy%2C+An+Kh%C3%A1nh%2C+H%E1%BB%93+Ch%C3%AD+Minh+700000%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
+  </div>
+
+  <div class="section-label">晚餐・晚上 · DINNER & PACKING</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚餐</div><h3>Miến Cua 94 Chả Giò Cua Biển（Quán Thuý 94）</h3><p class="note">搭車約 15 分鐘｜螃蟹冬粉、炸蟹肉春捲（94 Đinh Tiên Hoàng, Tân Định）</p><div class="tags"><span class="tag">海鮮</span><span class="tag">螃蟹冬粉</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=94+%C4%90inh+Ti%C3%AAn+Ho%C3%A0ng%2C+T%C3%A2n+%C4%90%E1%BB%8Bnh%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">晚上</div><h3>回飯店收拾行李</h3><p class="note">整理戰利品，準備明天返程。</p><div class="tags"><span class="tag">行李整理</span></div></div></div></article>
+  </div>
+ </section>
+
+ <!-- DAY 5 -->
+ <section class="day-panel" id="day-4">
+  <div class="day-heading"><div><h2>DAY 5｜回家・把美好帶走</h2><p>醫美保養、最後一餐，前往機場</p></div><div class="progress">完成 <span class="count">0/0</span><div class="progress-track"><div class="progress-fill"></div></div></div></div>
+  <div class="tools"><span class="note">今天的步調：留足交通時間，輕鬆回家。</span><button class="reset">重設本日勾選</button></div>
+
+  <div class="section-label">上午 · CHECK OUT</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">上午</div><h3>飯店 Check out・寄放行李</h3><p class="note">退房後先將行李寄放飯店。</p></div></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">10:00</div><h3>Aura Clinic（奧拉醫療美容醫院）</h3><p class="note">深層清潔＋保濕（非侵入式｜126 Đinh Tiên Hoàng, Tân Định）</p><div class="tags"><span class="tag">醫美保養</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=126+%C4%90inh+Ti%C3%AAn+Ho%C3%A0ng%2C+T%C3%A2n+%C4%90%E1%BB%8Bnh%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+%E8%B6%8A%E5%8D%97">⌖ Google Maps</a></div></article>
+  </div>
+
+  <div class="section-label">午餐・返程 · AIRPORT</div>
+  <div class="timeline">
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">醫美後</div><h3>McDonald’s</h3><p class="note">2-6Bis Điện Biên Phủ</p></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=McDonalds+2-6Bis+Dien+Bien+Phu+Ho+Chi+Minh+City">⌖ Google Maps</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">14:00</div><h3>前往機場</h3><p class="note">搭車回機場，預留報到與出境時間。</p><div class="tags"><span class="tag">Grab／計程車</span></div></div></div><div class="actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Tan+Son+Nhat+International+Airport+Ho+Chi+Minh+City">⌖ 前往機場路線</a></div></article>
+   <article class="stop"><div class="stop-top"><input class="check" type="checkbox"><div class="stop-main"><div class="time">17:15 – 21:40</div><h3>搭乘華航 CI0784 返回台灣</h3><p class="note">旅程圓滿結束 ♡</p><div class="tags"><span class="tag">返程航班</span></div></div></div></article>
+  </div>
+ </section>
+
+ <!-- 雙人旅途記帳與自動拆帳區（角 & 魚丸） -->
+ <section class="expense-area" id="expenses">
+  <div class="day-heading">
+   <div><h2>旅途記帳｜角 ＆ 魚丸分帳本</h2><p>選擇付款人與分攤對象，自動計算雙方應付與轉帳差額</p></div>
+   <div class="progress">CURRENCY · VND</div>
+  </div>
+
+  <div class="expense-summary">
+   <div class="expense-total">
+    <small>旅程總花費（角 ＋ 魚丸）</small>
+    <strong id="grandTotal">₫0</strong>
+    <span id="expenseCount">尚無紀錄</span>
+   </div>
+   <div class="expense-stat">
+    <small>平均每日花費（5 天）</small>
+    <strong id="dailyAverage">₫0</strong>
+    <span id="dailyTwdHint">約 NT$ 0</span>
+   </div>
+   <div class="expense-stat">
+    <small>共同支出總計</small>
+    <strong id="sharedTotal">₫0</strong>
+    <span id="personalTotalHint">個人獨立支出 ₫0</span>
+   </div>
+  </div>
+
+  <div class="expense-layout">
+   <div class="expense-form-card">
+    <h3>＋ 新增一筆花費</h3>
+    <form id="expenseForm">
+     <label>哪一天？
+      <select id="expenseDay">
+       <option value="1">DAY 1｜1/8</option>
+       <option value="2">DAY 2｜1/9</option>
+       <option value="3">DAY 3｜1/10</option>
+       <option value="4">DAY 4｜1/11</option>
+       <option value="5">DAY 5｜1/12</option>
+      </select>
+     </label>
+     <label>花費類別
+      <select id="expenseCategory">
+       <option>吃吃喝喝</option>
+       <option>交通</option>
+       <option>購物</option>
+       <option>按摩／美容</option>
+       <option>住宿</option>
+       <option>門票／體驗</option>
+       <option>其他</option>
+      </select>
+     </label>
+     <label class="full-span">項目名稱
+      <input id="expenseName" placeholder="例如：Cuc Gach 午餐、Grab、按摩" required maxlength="60">
+     </label>
+     <label class="full-span">金額（越南盾 VND）
+      <input id="expenseAmount" type="number" min="1" step="1" placeholder="例如：350000" required>
+     </label>
+     <label>付款人（誰先付錢）
+      <select id="expensePayer">
+       <option value="角">角</option>
+       <option value="魚丸">魚丸</option>
+      </select>
+     </label>
+     <label>分攤對象（算誰的花費）
+      <select id="expenseSplit">
+       <option value="both">兩人平分（角 & 魚丸）</option>
+       <option value="jiao">僅「角」個人支出</option>
+       <option value="yuwan">僅「魚丸」個人支出</option>
+      </select>
+     </label>
+     <button class="expense-submit" type="submit">新增花費紀錄</button>
+    </form>
+    <p class="expense-hint">提示：若由「角」先刷卡付了「魚丸」的個人購物，付款人選「角」、分攤對象選「僅魚丸個人支出」，系統會自動算入代墊轉帳差額。</p>
+   </div>
+
+   <div class="expense-results">
+    <div class="expense-card">
+     <h3>類別支出比例</h3>
+     <div id="categoryBreakdown" class="category-breakdown"><p class="empty">新增花費後，這裡會顯示各類別占比與金額。</p></div>
+    </div>
+    <div class="expense-card">
+     <h3>每日花費統計</h3>
+     <div id="dailyBreakdown" class="daily-breakdown"><p class="empty">尚無花費紀錄。</p></div>
+    </div>
+   </div>
+  </div>
+
+  <!-- 雙人拆帳結算看板 -->
+  <div class="expense-card settle-card">
+   <h3>角 ＆ 魚丸｜自動拆帳結算</h3>
+   <div id="settlementSummary">
+    <p class="empty">新增花費後，這裡會自動計算「角」與「魚丸」各自的墊付金額、應承擔花費及最終轉帳差額。</p>
+   </div>
+  </div>
+
+  <!-- 所有花費明細 -->
+  <div class="expense-card records-card">
+   <div class="records-head">
+    <h3>所有花費紀錄</h3>
+    <button id="clearExpenses" type="button" class="subtle-btn">清空全部紀錄</button>
+   </div>
+   <div id="expenseRecords"><p class="empty">還沒有記帳資料，新增第一筆吧！</p></div>
+  </div>
+ </section>
+
+ <div class="footer">TAKE YOUR TIME · ENJOY THE LITTLE THINGS</div>
+</main>
+
+<!-- 無印風格確認對話框 -->
+<div class="muji-modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="muji-modal">
+  <h4 id="modalTitle">清空全部花費紀錄</h4>
+  <p id="modalDesc">確定要刪除所有已記錄的花費嗎？刪除後將無法復原。</p>
+  <div class="muji-modal-actions">
+   <button type="button" id="modalCancel">取消</button>
+   <button type="button" id="modalConfirm" class="confirm-danger">確定清空</button>
+  </div>
+ </div>
+</div>
+
+<script>
+// 1. 分頁切換與行程勾選進度功能（完整保留）
+const tabs=[...document.querySelectorAll('.day-tab')], panels=[...document.querySelectorAll('.day-panel')];
+tabs.forEach(t=>t.addEventListener('click',()=>{
+ tabs.forEach(x=>x.classList.toggle('active',x===t));
+ panels.forEach((p,i)=>p.classList.toggle('active',i===Number(t.dataset.day)));
+ window.scrollTo({top:document.querySelector('.day-tabs').offsetTop-8,behavior:'smooth'});
+}));
+
+function update(panel){
+ const checks=[...panel.querySelectorAll('.check')], done=checks.filter(c=>c.checked).length;
+ panel.querySelector('.count').textContent=`${done}/${checks.length}`;
+ panel.querySelector('.progress-fill').style.width=(checks.length?done/checks.length*100:0)+'%';
+ checks.forEach(c=>c.closest('.stop').classList.toggle('done',c.checked));
+}
+
+panels.forEach((p,i)=>{
+ p.querySelectorAll('.check').forEach((c,j)=>{
+  const key=`hcm27-day${i}-stop${j}`;
+  c.checked=localStorage.getItem(key)==='1';
+  c.addEventListener('change',()=>{localStorage.setItem(key,c.checked?'1':'0');update(p)});
+ });
+ p.querySelector('.reset').addEventListener('click',()=>{
+  p.querySelectorAll('.check').forEach((c,j)=>{c.checked=false;localStorage.removeItem(`hcm27-day${i}-stop${j}`)});
+  update(p);
+ });
+ update(p);
+});
+
+// 2. 角 & 魚丸 雙人分帳記帳系統
+const expenseKey='hcm27-expenses-v2';
+const legacyKey='hcm27-expenses-v1';
+
+// 載入資料並向下相容舊版紀錄
+function loadExpenses(){
+ try{
+  const raw=localStorage.getItem(expenseKey);
+  if(raw) return JSON.parse(raw);
+  const oldRaw=localStorage.getItem(legacyKey);
+  if(oldRaw){
+   const oldList=JSON.parse(oldRaw);
+   return oldList.map(item=>({
+    id:item.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    day:Number(item.day)||1,
+    category:item.category||'其他',
+    name:item.name||'未命名項目',
+    amount:Number(item.amount)||0,
+    payer:item.payer==='魚丸'?'魚丸':'角',
+    split:'both'
+   }));
+  }
+ }catch(e){console.error('讀取記帳資料失敗',e);}
+ return [];
+}
+
+let expenses=loadExpenses();
+const money=n=>'₫'+Math.round(n).toLocaleString('en-US');
+// 約略台幣參考換算（1 TWD ≈ 780 VND，僅供參考小字）
+const toTwdHint=vnd=>`約 NT$ ${Math.round(vnd/780).toLocaleString('en-US')}`;
+const saveExpenses=()=>{
+ try{localStorage.setItem(expenseKey,JSON.stringify(expenses));}catch(e){}
+};
+
+function getSplitLabel(payer,split){
+ if(split==='both') return {text:'兩人平分（角 & 魚丸）',isPersonal:false};
+ if(split==='jiao'){
+  return payer==='角'
+   ? {text:'僅「角」個人支出',isPersonal:true}
+   : {text:'僅「角」個人支出（魚丸代墊）',isPersonal:true};
+ }
+ return payer==='魚丸'
+  ? {text:'僅「魚丸」個人支出',isPersonal:true}
+  : {text:'僅「魚丸」個人支出（角代墊）',isPersonal:true};
+}
+
+function renderExpenses(){
+ const total=expenses.reduce((s,e)=>s+e.amount,0);
+ const sharedSum=expenses.filter(e=>e.split==='both').reduce((s,e)=>s+e.amount,0);
+ const personalSum=total-sharedSum;
+
+ document.getElementById('grandTotal').textContent=money(total);
+ document.getElementById('expenseCount').textContent=expenses.length?`共 ${expenses.length} 筆紀錄・${toTwdHint(total)}`:'尚無紀錄';
+ document.getElementById('dailyAverage').textContent=money(total/5);
+ document.getElementById('dailyTwdHint').textContent=toTwdHint(total/5);
+ document.getElementById('sharedTotal').textContent=money(sharedSum);
+ document.getElementById('personalTotalHint').textContent=`個人獨立支出 ${money(personalSum)}`;
+
+ // 類別支出統計
+ const cats=['吃吃喝喝','交通','購物','按摩／美容','住宿','門票／體驗','其他'];
+ const catTotals=cats
+  .map(c=>({name:c,total:expenses.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)}))
+  .filter(x=>x.total>0)
+  .sort((a,b)=>b.total-a.total);
+
+ document.getElementById('categoryBreakdown').innerHTML=catTotals.length
+  ? catTotals.map(x=>`
+   <div class="category-row">
+    <span>${x.name}</span>
+    <div class="category-track"><div class="category-fill" style="width:${total?x.total/total*100:0}%"></div></div>
+    <span class="category-value">${(x.total/total*100).toFixed(0)}%｜${money(x.total)}</span>
+   </div>`).join('')
+  : '<p class="empty">新增花費後，這裡會顯示各類別占比與金額。</p>';
+
+ // 每日花費統計
+ const daily=Array.from({length:5},(_,i)=>({
+  day:i+1,
+  total:expenses.filter(e=>e.day===i+1).reduce((s,e)=>s+e.amount,0)
+ }));
+ const maxDaily=Math.max(...daily.map(d=>d.total),0);
+
+ document.getElementById('dailyBreakdown').innerHTML=daily.map(x=>`
+  <div class="daily-row">
+   <span>DAY ${x.day}</span>
+   <div class="daily-track"><div class="daily-fill" style="width:${maxDaily?x.total/maxDaily*100:0}%"></div></div>
+   <span class="daily-value">${money(x.total)}</span>
+  </div>`).join('');
+
+ // 所有花費明細列表
+ document.getElementById('expenseRecords').innerHTML=expenses.length
+  ? [...expenses].reverse().map(e=>{
+   const badge=getSplitLabel(e.payer,e.split);
+   return `
+   <div class="expense-record">
+    <div>
+     <strong>DAY ${e.day}｜${escapeHtml(e.name)}</strong>
+     <small>
+      <span>${escapeHtml(e.category)}・付款：<b>${escapeHtml(e.payer)}</b></span>
+      <span class="split-badge ${badge.isPersonal?'personal':''}">${badge.text}</span>
+     </small>
+    </div>
+    <span class="money">${money(e.amount)}</span>
+    <button type="button" class="delete-expense" data-id="${e.id}">刪除</button>
+   </div>`;
+  }).join('')
+  : '<p class="empty">還沒有記帳資料，新增第一筆吧！</p>';
+
+ // 雙人自動結算計算（角 & 魚丸）
+ renderSettlement();
+}
+
+function renderSettlement(){
+ const container=document.getElementById('settlementSummary');
+ if(!expenses.length){
+  container.innerHTML='<p class="empty">新增花費後，這裡會自動計算「角」與「魚丸」各自的墊付金額、應承擔花費及最終轉帳差額。</p>';
+  return;
+ }
+
+ let jiaoPaid=0, yuwanPaid=0;
+ let jiaoShare=0, yuwanShare=0;
+
+ expenses.forEach(e=>{
+  if(e.payer==='角') jiaoPaid+=e.amount;
+  else yuwanPaid+=e.amount;
+
+  if(e.split==='both'){
+   jiaoShare+=e.amount/2;
+   yuwanShare+=e.amount/2;
+  }else if(e.split==='jiao'){
+   jiaoShare+=e.amount;
+  }else if(e.split==='yuwan'){
+   yuwanShare+=e.amount;
+  }
+ });
+
+ // 淨差額 = 實際先墊付 - 實際應承擔（正數代表多付可收回，負數代表少付需轉出）
+ const jiaoNet=Math.round(jiaoPaid-jiaoShare);
+ const yuwanNet=Math.round(yuwanPaid-yuwanShare);
+
+ let bannerHeadline='';
+ let bannerSub='';
+ if(Math.abs(jiaoNet)<1){
+  bannerHeadline='雙方已結清，無需轉帳';
+  bannerSub='角與魚丸的實際墊付金額與各自應承擔花費完全相符。';
+ }else if(jiaoNet>0){
+  bannerHeadline=`魚丸 應轉帳給 角 <em>${money(jiaoNet)}</em>`;
+  bannerSub=`匯率參考：${toTwdHint(jiaoNet)}（1 TWD ≈ 780 VND）`;
+ }else{
+  const transferAmt=Math.abs(jiaoNet);
+  bannerHeadline=`角 應轉帳給 魚丸 <em>${money(transferAmt)}</em>`;
+  bannerSub=`匯率參考：${toTwdHint(transferAmt)}（1 TWD ≈ 780 VND）`;
+ }
+
+ const formatDiffBadge=(net)=>{
+  if(Math.abs(net)<1) return '<span class="person-diff zero">已平衡 ₫0</span>';
+  if(net>0) return `<span class="person-diff plus">多墊付 ＋${money(net)}</span>`;
+  return `<span class="person-diff minus">待補付 －${money(Math.abs(net))}</span>`;
+ };
+
+ container.innerHTML=`
+  <div class="settle-banner">
+   <div class="settle-banner-title">最終結算建議</div>
+   <div class="settle-banner-result">${bannerHeadline}</div>
+   <div class="settle-banner-sub">${bannerSub}</div>
+  </div>
+  <div class="person-cards">
+   <div class="person-card">
+    <div class="person-card-head">
+     <span class="person-name"><span class="person-dot"></span>角</span>
+     ${formatDiffBadge(jiaoNet)}
+    </div>
+    <div class="person-metric"><span>實際先墊付總額</span><strong>${money(jiaoPaid)}</strong></div>
+    <div class="person-metric"><span>實際應承擔花費</span><strong>${money(jiaoShare)}</strong></div>
+   </div>
+   <div class="person-card">
+    <div class="person-card-head">
+     <span class="person-name"><span class="person-dot fishball"></span>魚丸</span>
+     ${formatDiffBadge(yuwanNet)}
+    </div>
+    <div class="person-metric"><span>實際先墊付總額</span><strong>${money(yuwanPaid)}</strong></div>
+    <div class="person-metric"><span>實際應承擔花費</span><strong>${money(yuwanShare)}</strong></div>
+   </div>
+  </div>
+ `;
+}
+
+function escapeHtml(str){
+ return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// 表單送出新增紀錄
+document.getElementById('expenseForm').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const amount=Number(document.getElementById('expenseAmount').value);
+ const name=document.getElementById('expenseName').value.trim();
+ if(!Number.isFinite(amount)||amount<=0||!name) return;
+
+ const currentDay=document.getElementById('expenseDay').value;
+ const currentPayer=document.getElementById('expensePayer').value;
+
+ expenses.push({
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+  day:Number(currentDay),
+  category:document.getElementById('expenseCategory').value,
+  name,
+  amount,
+  payer:currentPayer,
+  split:document.getElementById('expenseSplit').value
+ });
+
+ saveExpenses();
+ renderExpenses();
+ document.getElementById('expenseName').value='';
+ document.getElementById('expenseAmount').value='';
+ document.getElementById('expenseSplit').value='both';
+});
+
+// 單筆刪除
+document.getElementById('expenseRecords').addEventListener('click',ev=>{
+ const btn=ev.target.closest('.delete-expense');
+ if(!btn) return;
+ const id=btn.dataset.id;
+ expenses=expenses.filter(e=>e.id!==id);
+ saveExpenses();
+ renderExpenses();
+});
+
+// 清空全部（使用無印風格自訂確認視窗）
+const confirmModal=document.getElementById('confirmModal');
+document.getElementById('clearExpenses').addEventListener('click',()=>{
+ if(!expenses.length) return;
+ confirmModal.classList.add('show');
+});
+document.getElementById('modalCancel').addEventListener('click',()=>{
+ confirmModal.classList.remove('show');
+});
+document.getElementById('modalConfirm').addEventListener('click',()=>{
+ expenses=[];
+ saveExpenses();
+ renderExpenses();
+ confirmModal.classList.remove('show');
+});
+confirmModal.addEventListener('click',ev=>{
+ if(ev.target===confirmModal) confirmModal.classList.remove('show');
+});
+
+renderExpenses();
+</script>
+</body>
+</html>
